@@ -23,6 +23,39 @@ Subscription Based: Subscription(s) shall be created for each client and all res
 
 [Boomi's Advanced Cloud Platform Architecture](https://github.com/boomi-advanced-cloud-platform/cloud-platform/wiki/Architecture)
 
+## Available Services
+* Tier 1 (Lite) - Atom Only - Up to 2 Environments (Production, Non-Production)
+* Tier 2 (Small) - Molecules + Atoms - Up to 3 Environments (Production, User Acceptance Testing, Development)
+* Tier 3 (Medium) - Molecules + Atoms - Up to 4 Environments (Production, User Acceptance Testing, Development, Build)
+* Tier 4 (Large) - Molecules - Up to 4 Environments - Larger Capacity (Production, User Acceptance Testing, Development)
+* Custom - Available by Request - A custom designed
+* API Gateway - Shared Compute, Isolated Boomi Gateway Instance
+
+> API Gateway can be added onto each Tier at an additional cost
+
+> VPN Services are available at an additional cost
+
+## Additional Costs
+Prices (post discovery session) are all-inclusive. 
+There are no additional fees beyond the final cost provided.
+
+This includes but is not limited to
+* Ingress Charges
+* Egress Charges
+* Data Overages
+* VPN Data (Where enabled)
+* Basic configuration updates
+
+The exception to this rule is horizontal scaling which will be discussed during discovery.
+
+## I have Boomi [feature] enabled - does Boomi Advanced Cloud Platform support this?
+Yes! Boomi Advanced Cloud Platform is independent of the Boomi Features (example: Services Enablement, Atom Queues etc..)
+It has been designed to work with all features out of the box and does not impose any restrictions.
+
+For example - an inbound URL is always provided - regardless of the client account having access to the Shared Web Server component.
+
+All operational modes (Batch, Bridge, Real Time) are supported. All available connectors are supported (** Note - some configuration is required for connectors such as SAP Connector which can be enabled via support)
+
 ## Specifications
 
 ### What are the specifications of the hosted service?**
@@ -33,7 +66,7 @@ Boomi's Advanced Cloud Platform Customers are typically provided with one (or mo
 
 This is a managed service therefore, the tenancy for the service is under a single parent. As customers are subscribed to this service, they are provided their own subscription that segregates them from other customers for security and capacity purposes.
 
-Gateway-only clients are hosted in a shared environment using managed identities and separated storage to ensure clean security standards are maintained.
+Gateway-only clients are hosted in a shared environment using managed identities and isolated storage to ensure clean security standards are maintained.
 
 # Platform Operations
 
@@ -66,6 +99,18 @@ Clients are encouraged to at a minimum to establish a Non-Production and Product
 
 A checklist will be completed at the start of the engagement to ensure initial capacity is suitable. Any increases in capacity are accommodated because the solution is a containerized approach that scales horizontally to manage additional load.
 
+### Horizontal Scaling
+A key feature of Boomi Advanced Cloud Platform is our ability to scale horizontally.
+Prices are configured based on the minimum scaling with billing updates to cover scaling overages.
+Beyond the additional infrastructure used there are no fees for scaling. The additional infrastructure fees will be added to the clients billing.
+
+Scaling is configurable with defaults set to
+* CPU / Memory > 50% for 5 Minutes
+
+Scaling is *not* required should a client wish to have fixed pricing.
+
+Additional nodes can be added over time upon commercial agreement with variations.
+
 ## Time zone
 
 ### What time zone is configured on the Boomi's Advanced Cloud Platform server clocks?
@@ -97,10 +142,16 @@ Notes:
 Boomi's Advanced Cloud Platform only provides an availability SLA for production deployments.  
 For non-production (test) deployments, the Boomi's Advanced Cloud Platform team works on a best-effort basis.
 
-Mutually agreed maintenance windows are defined with the customer.  
-These are also excluded from the service availability calculation.
+> All SLAs (service level agreements) are provided in the Managed Services pack based on tier chosen.
 
-> All SLAs (service level agreements) are provided in the Managed Services pack based on tier chosen. 
+## Uptime
+
+### What is the uptime availability?
+* Tier 1 (Lite) 99.9% Uptime
+* Tier 2 (Small) 99.95% Uptime (2+ Node Molecules Only)
+* Tier 3 (Medium) 99.99% Uptime (3+ Node Molecules Only)
+* Tier 4 (Large) 99.99% Uptime (3+ Node Molecules Only)
+* Custom will be dependent on the available Boomi licenses - up to 99.99% with 3x Molecule Nodes
 
 ## Operating System 
 
@@ -125,6 +176,19 @@ Installing custom libraries is now a self-service feature, which customers can d
 - [Creating a Custom Library component](http://help.boomi.com/atomsphere/GUID-6237FC19-89F1-4BF5-949C-CA9AA0FAB93D.html)
 - [Custom library deployment considerations](http://help.boomi.com/atomsphere/GUID-BADDCD91-56DF-43C9-9D9A-92F800F3C12A.html)
 - [Account library management](http://help.boomi.com/atomsphere/GUID-C9DE8DD5-7882-47AD-A85E-CE1605D27033.html)
+
+## Storage
+
+### What Shared Storage is provided?
+All Shared Storage is Zone Redundant and starts at 100GiB. This can be expanded upon request.
+Shared Storage is used for all installation types (Including Atoms) and is only guaranteed for the Boomi runtime installation.
+
+### What Local Storage is provided?
+Local storage is per node and starts at 32GiB. Local storage is used to increase the speed and performance of the Boomi runtimes and is only guaranteed for said Boomi runtime.
+
+### Can additional storage be added for client use?
+Absolutely - custom agreements can be made to add additional storage and will be provided at an additional cost to the client.
+
 
 # Platform Security 
 
@@ -270,6 +334,9 @@ Due to Azure Front Doors implementation, using a custom domain requires a specif
 ### What level of support is included? 
 
 Boomi's Advanced Cloud Platform will be supported by the Managed Services Support Team with a target uptime of 99.9%.  
+
+### How do I contact support?
+Boomi Advanced Cloud Platform is designed to be seamless to the client. Getting support for your Boomi instance whether that is for Integration Support or Infrastructure Support follows the same support process (https://boomi.com/services/support/). 
 
 ### Are there any requirements around outage windows for server restarts and patching?  
 
