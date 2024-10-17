@@ -3,4 +3,5 @@
 
 ## Advanced Cloud Platform - Gateway
 
-![Boomi-AdvancedCloudPlatform-Gateway_v1](https://github.com/user-attachments/assets/3270259a-42c8-4c1c-a2ef-5e936bd94b0d)
+![Boomi-AdvancedCloudPlatform-Gateway_v1](https://github.com/user-attachments/assets/b0c80897-2e79-476f-b130-71d9474407f4)
+
