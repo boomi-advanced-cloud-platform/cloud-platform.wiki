@@ -74,7 +74,7 @@ Gateway-only clients are hosted in a shared environment using managed identities
 
 ### Where does my Boomi instance live? or What DC is Boomi in?
 
-Clients may choose from any Azure region in the following list:
+All publicly available Azure region can be a deployment target however our current deployments are in the below regions:
 
 - Australia - East
 - United Kingdoms – South
@@ -85,7 +85,9 @@ Clients may choose from any Azure region in the following list:
 - Southeast Asia
 - East Asia
 
-The default region is Azure's **Australia East** (Sydney) Data Centre.
+The default region is Azure's **Australia East** (Sydney) Data Centre. 
+
+Please speak with your Boomi Account Manager if your region is not listed here.
 
 ## Environments
 
